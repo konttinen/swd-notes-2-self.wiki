@@ -1,19 +1,27 @@
-# WSL
-qwerty...
+The purpose of this note to self is to provide the minimal documentation on how I've setup my Windows machine for modern development with Linux & Docker.  
 
-# Docker for Windows
-qwerty...
+# WSL
+## Enable WSL
+Enable WSL from Windows fetures dialog (Turn Windows feaures on and off). Locate the "Windows Subsystem for Linux" feature and put a tick in the box. Save & reboot.
+
+## Install linux
+Find your Linux distro (Ubuntu) from the available distributions in the Microsoft store and install. Launch an instance of your newly installed Ubuntu (Start menu) and provide the details for your new Linux user account (the user is automatically added to the sudo group).
+
+# Docker
+Docker daemon cannot be run on WSL. We need to run the Docker daemon in Windows and connect to it from WSL.
+
+## Install & configure Docker for Windows (Docker desktop)
+
+## Install & configure Docker & Docker Compose on WSL/Ubuntu
+
+## 
 
 # Kubernetes
-qwerty...
+Docker for Windows comes with a standalone Kubernetes server which can be used for local development and testing.
 
-<ul>
-  <li>Top level page
-    <ul>
-      <li>
-        <a href="https://www.w3schools.com/html/">Visit our HTML tutorial</a> 
-      </li>
-      <li>Sub-page two</li>
-    </ul>
-  </li>
-</ul>
+## Enable Kubernetes on Docker desktop
+
+## Install & configure kubectl on WSL/Ubuntu
+
+# Remote development with VSCode
+Install the Remote - WSL extension to VSCode...
