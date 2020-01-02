@@ -28,7 +28,7 @@ Open the Docker settings dialog and navigate to the kubernetes tab and put a tic
 ### Install & configure kubectl on WSL/Ubuntu
 Download the latest version of kubectl with the following command:
 
-`curl -LO https://storage.googleapis.com/kubernetes-release/release/`curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt`/bin/linux/amd64/kubectl`
+``curl -LO https://storage.googleapis.com/kubernetes-release/release/`curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt`/bin/linux/amd64/kubectl``
 
 make it executable:
 
