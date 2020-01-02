@@ -25,7 +25,7 @@ Open the Docker settings dialog and navigate to the kubernetes tab and put a tic
 
 ![alt text](img/enable-kubernetes.PNG)
 
-### Install & configure kubectl on WSL/Ubuntu
+### Install kubectl on WSL/Ubuntu
 Download the latest version of kubectl with the following command:
 
 ``curl -LO https://storage.googleapis.com/kubernetes-release/release/`curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt`/bin/linux/amd64/kubectl``
@@ -41,6 +41,21 @@ move to PATH.
 and test:
 
 `kubectl version`
+
+For additional details and optional configurations check the [official guide](https://kubernetes.io/docs/tasks/tools/install-kubectl/#install-kubectl-on-linux).
+
+### Configure kubectl
+Enabling kubernetes creates a .kube/config file in your user directory:
+
+`C:\Users\<your_user_name>\.kube\config`
+
+We need to create a link to this configuration from WSL to be able to connect to kubernetes server remotely from kubectl running on WSL:
+
+`ln -sf /c/users/<your_user_name>/.kube/config ~/.kube/config`
+
+Test the connection:
+
+`kubectl cluster-info`
 
 # Remote development with VSCode
 Install the Remote - WSL extension to VSCode...
