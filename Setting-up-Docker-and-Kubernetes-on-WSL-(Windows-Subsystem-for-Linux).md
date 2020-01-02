@@ -21,7 +21,9 @@ qwerty...
 Docker for Windows comes with a standalone Kubernetes server which can be used for local development and testing.
 
 ### Enable Kubernetes on Docker desktop
-qwerty...
+Open the Docker settings dialog and navigate to the kubernetes tab and put a tick in the box.
+
+![alt text](img/enable-kubernetes.PNG)
 
 ### Install & configure kubectl on WSL/Ubuntu
 qwerty...
