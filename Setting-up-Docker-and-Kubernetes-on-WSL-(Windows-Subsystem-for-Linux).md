@@ -1,4 +1,4 @@
-The purpose of this n2s is to provide the minimal documentation on how I've setup my Windows machine for modern development with Linux & Docker.  
+The purpose of this N2S is to provide the minimal documentation on how I've setup my Windows machine for modern development with Linux & Docker.  
 
 # WSL
 
@@ -10,7 +10,7 @@ Find your Linux distro (Ubuntu) from the available distributions in the Microsof
 
 Make sure that $HOME/.local/bin is set on your WSL $PATH:
 
-```
+```console
 $ echo "export PATH=$PATH:$HOME/.local/bin" >> ~/.profile && source ~/.profile
 ```
 
@@ -31,13 +31,13 @@ _We are using Docker only for local development work, so don't worry too much ab
 ### Install Docker & Docker Compose on WSL/Ubuntu
 Update the apt package index:
 
-```
+```console
 $ sudo apt-get update
 ```
 
 Install packages to allow apt to use a repository over HTTPS:
 
-```
+```console
 $ sudo apt-get install \
       apt-transport-https \
       ca-certificates \
@@ -48,13 +48,13 @@ $ sudo apt-get install \
 
 Add Docker’s official GPG key:
 
-```
+```console
 $ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
 ```
 
 Verify that you now have the key with the fingerprint 9DC8 5822 9FC7 DD38 854A E2D8 8D81 803C 0EBF CD88, by searching for the last 8 characters of the fingerprint.
 
-```
+```console
 $ sudo apt-key fingerprint 0EBFCD88
 
 pub   rsa4096 2017-02-22 [SCEA]
@@ -65,7 +65,7 @@ sub   rsa4096 2017-02-22 [S]
 
 Use the following command to set up the stable repository:
 
-```
+```console
 $ sudo add-apt-repository \
       "deb [arch=amd64] https://download.docker.com/linux/ubuntu \
       $(lsb_release -cs) \
@@ -74,19 +74,19 @@ $ sudo add-apt-repository \
 
 Update the apt package index.
 
-```
+```console
 $ sudo apt-get update
 ```
 
 Install the latest version of Docker CLI:
 
-```
+```console
 $ sudo apt-get install docker-ce-cli
 ```
 
 Add your user to docker group to avoid typing sudo all the time:
 
-```
+```console
 $ sudo usermod -aG docker $USER
 ```
 
@@ -94,30 +94,30 @@ _Log out and back in for this to take effect!_
 
 Install Python and PIP:
 
-```
+```console
 $ sudo apt-get install -y python python-pip
 ```
 
 Install Docker Compose into your user's home directory:
 
-```
+```console
 $ pip install --user docker-compose
 ```
 
 Test that everything works:
 
-```
+```console
 $ docker info
 ```
 
-```
+```console
 $ docker-compose --version
 ```
 
 ### Configure Docker CLI on WSL
 You want to set the Docker daemon socket for the Docker CLI to connect to with the DOCKER_HOST environment variable.
 
-```
+```console
 $ echo "export DOCKER_HOST=tcp://localhost:2375" >> ~/.bashrc && source ~/.bashrc
 ```
 
@@ -134,25 +134,25 @@ Open the Docker settings dialog and navigate to the kubernetes tab and put a tic
 ### Install kubectl on WSL/Ubuntu
 Download the latest version of kubectl with the following command:
 
-````
+````console
 $ curl -LO https://storage.googleapis.com/kubernetes-release/release/`curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt`/bin/linux/amd64/kubectl
 ````
 
 make it executable:
 
-```
+```console
 $ chmod +x ./kubectl
 ```
 
 move to PATH.
 
-```
+```console
 $ sudo mv ./kubectl /usr/local/bin/kubectl
 ```
 
 and test:
 
-```
+```console
 $ kubectl version
 ```
 
@@ -163,13 +163,13 @@ Enabling kubernetes creates a .kube/config file in your user directory `C:\Users
 
 We need to create a link to this configuration from WSL to be able to connect to kubernetes server remotely from kubectl running on WSL:
 
-```
+```console
 $ ln -sf /c/users/<your_user_name>/.kube/config ~/.kube/config
 ```
 
 Test the connection:
 
-```
+```console
 $ kubectl cluster-info
 ```
 
