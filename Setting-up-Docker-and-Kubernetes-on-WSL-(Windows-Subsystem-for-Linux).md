@@ -17,7 +17,7 @@ $ echo "export PATH=$PATH:$HOME/.local/bin" >> ~/.profile && source ~/.profile
 The above adds your ~/.local/bin to the PATH, so that is always set when a terminal is started, and loads it immediately.
 
 # Docker
-Docker daemon cannot be run on WSL. We need to run the Docker daemon in Windows and connect to it remotly with Docker CLI from WSL.
+Docker daemon cannot be run on WSL. We need to run the Docker daemon in Windows and connect to it remotely with Docker CLI from WSL.
 
 ### Install & configure Docker for Windows (Docker desktop)
 First do the basic installation and configuration of Docker for Windows according to the [official guide](https://docs.docker.com/docker-for-windows/install/).
